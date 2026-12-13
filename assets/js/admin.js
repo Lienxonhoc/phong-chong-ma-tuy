@@ -18,6 +18,20 @@ const countQuizEl = document.getElementById('countQuiz');
 
 let manifestData = null;
 
+function encodeRelPath(relPath) {
+  return String(relPath || '')
+    .split('/')
+    .map((seg) => (seg === '.' || seg === '..' ? seg : encodeURIComponent(seg)))
+    .join('/');
+}
+
+function getGitHubFileDeleteUrl(folder, fileName) {
+  const repo =
+    (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.repoGitHub) ||
+    'https://github.com/Lienxonhoc/phong-chong-ma-tuy';
+  return `${repo}/delete/main/${folder}${encodeURIComponent(fileName)}`;
+}
+
 const GROUP_META = [
   {
     key: 'van-ban',
@@ -25,7 +39,7 @@ const GROUP_META = [
     folder: 'content/van-ban/',
     pageUrl: './van-ban.html',
     getItemLink: (item) => {
-      if (item.type === 'pdf') return { href: item.path, label: 'Mở PDF', external: true };
+      if (item.type === 'pdf') return { href: encodeRelPath(item.path), label: 'Mở PDF', external: true };
       if (item.linkNguon) return { href: item.linkNguon, label: 'Mở nguồn', external: true };
       return { href: './van-ban.html', label: 'Xem trên trang', external: false };
     },
@@ -92,7 +106,10 @@ function renderAdminGroups() {
                       ${item.soCauHoi ? ` · ${item.soCauHoi} câu hỏi` : ''}
                     </span>
                   </div>
-                  <a href="${escapeHtml(link.href)}"${targetAttr} class="btn btn-outline btn-sm">${escapeHtml(link.label)} →</a>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <a href="${escapeHtml(link.href)}"${targetAttr} class="btn btn-outline btn-sm">${escapeHtml(link.label)} →</a>
+                    <a href="${escapeHtml(getGitHubFileDeleteUrl(group.folder, item.fileName))}" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" title="Mở trang xóa riêng tệp này trên GitHub">🗑️ Xóa tệp</a>
+                  </div>
                 </li>
               `;
             })

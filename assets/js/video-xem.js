@@ -280,6 +280,13 @@ function renderQuestions() {
   updateQuizSummary();
 }
 
+function encodeRelMediaPath(relPath) {
+  return String(relPath || '')
+    .split('/')
+    .map((seg) => (seg === '.' || seg === '..' ? seg : encodeURIComponent(seg)))
+    .join('/');
+}
+
 /**
  * Khởi tạo trình phát video MP4/WebM và theo dõi chính xác bằng video.played (TimeRanges)
  */
@@ -289,7 +296,7 @@ function setupMp4Player(videoSrc) {
   videoEl.controls = true;
   videoEl.playsInline = true;
   videoEl.preload = 'metadata';
-  videoEl.src = videoSrc;
+  videoEl.src = encodeRelMediaPath(videoSrc);
   playerFrame.appendChild(videoEl);
 
   const syncMp4Progress = () => {

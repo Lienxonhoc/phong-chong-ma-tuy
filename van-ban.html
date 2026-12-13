@@ -40,7 +40,7 @@
     </section>
 
     <section class="container" style="padding-bottom: 36px;">
-      <!-- Thanh tìm kiếm và lọc -->
+      <!-- Thanh tìm kiếm, lọc và phím xóa văn bản đã hết hiệu lực -->
       <div class="toolbar">
         <input
           type="search"
@@ -52,7 +52,21 @@
         <select id="docTypeFilter" class="select" aria-label="Lọc theo loại văn bản">
           <option value="all">Tất cả loại văn bản</option>
         </select>
+        <select id="docStatusFilter" class="select" aria-label="Lọc theo trạng thái hiệu lực">
+          <option value="all">Tất cả hiệu lực</option>
+          <option value="active">Còn hiệu lực</option>
+          <option value="expired">Đã hết hiệu lực</option>
+        </select>
+        <button id="deleteExpiredBtn" type="button" class="btn btn-danger btn-sm">
+          🗑️ Xóa văn bản đã hết hiệu lực
+        </button>
+        <button id="restoreDeletedBtn" type="button" class="btn btn-outline btn-sm" style="display: none;">
+          ↺ Khôi phục đã xóa
+        </button>
       </div>
+
+      <!-- Khung thông báo thao tác xóa / liên kết xóa vĩnh viễn trên GitHub -->
+      <div id="docActionNotice" class="alert alert-warning" style="display: none;"></div>
 
       <!-- Khung xem nhanh PDF trực tiếp trong trang (hiện khi bấm xem PDF) -->
       <div id="pdfPreviewWrap" class="story-viewer-box" style="display: none;">

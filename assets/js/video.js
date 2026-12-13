@@ -9,6 +9,13 @@
 const videoGridEl = document.getElementById('videoGrid');
 const videoStatusEl = document.getElementById('videoStatus');
 
+function encodeRelVideoPath(relPath) {
+  return String(relPath || '')
+    .split('/')
+    .map((seg) => (seg === '.' || seg === '..' ? seg : encodeURIComponent(seg)))
+    .join('/');
+}
+
 function getSavedProgress(videoId) {
   try {
     const raw = localStorage.getItem(`vcd_video_progress_${videoId}`);
@@ -42,8 +49,11 @@ async function initVideoListPage() {
         const threshold = typeof video.nguongXem === 'number' ? video.nguongXem : NGUONG_XEM_VIDEO;
         const isUnlocked = (saved && saved.unlocked) || percent >= threshold;
 
+        const mp4Url = video.duongDan || video.mediaPath || '';
         const thumbHtml = video.thumbnail
           ? `<img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(video.title)}" loading="lazy">`
+          : video.nguon === 'mp4' && mp4Url
+          ? `<video src="${escapeHtml(encodeRelVideoPath(mp4Url))}#t=1" muted preload="metadata" playsinline style="width:100%;height:100%;object-fit:cover;pointer-events:none;"></video>`
           : `<div style="color: #94a3b8; font-size: 3rem;">🎞️</div>`;
 
         return `

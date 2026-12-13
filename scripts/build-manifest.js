@@ -96,9 +96,13 @@ function inferDocCategory(meta, fileName, ext) {
 function scanSection(sectionKey, config) {
   const dirPath = path.join(CONTENT_DIR, sectionKey);
 
-  // Đảm bảo thư mục tồn tại
+  // Đảm bảo đường dẫn là thư mục hợp lệ (tránh lỗi nếu lỡ tạo nhầm tệp cùng tên)
   if (!fs.existsSync(dirPath)) {
     fs.mkdirSync(dirPath, { recursive: true });
+    return [];
+  }
+  if (!fs.statSync(dirPath).isDirectory()) {
+    console.warn(`[CẢNH BÁO] "${dirPath}" không phải là thư mục. Bỏ qua mục ${sectionKey}.`);
     return [];
   }
 
@@ -146,6 +150,9 @@ function scanSection(sectionKey, config) {
           item.tomTat = data.tomTat || '';
           item.linkNguon = data.linkNguon || '';
           item.loaiVanBan = inferDocCategory(data, entry.name, ext);
+          const statusRaw = String(data.trangThai || '').toLowerCase();
+          item.hetHieuLuc = Boolean(data.hetHieuLuc) || statusRaw.includes('hết hiệu lực') || statusRaw.includes('het hieu luc');
+          item.trangThai = item.hetHieuLuc ? 'Hết hiệu lực' : (data.trangThai || 'Còn hiệu lực');
         }
 
         if (sectionKey === 'trac-nghiem') {
@@ -156,6 +163,9 @@ function scanSection(sectionKey, config) {
       }
     } else if (sectionKey === 'van-ban') {
       item.loaiVanBan = inferDocCategory(null, entry.name, ext);
+      const lowerName = entry.name.toLowerCase();
+      item.hetHieuLuc = lowerName.includes('het-hieu-luc') || lowerName.includes('hết hiệu lực');
+      item.trangThai = item.hetHieuLuc ? 'Hết hiệu lực' : 'Còn hiệu lực';
     }
 
     return item;
