@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang quản trị nội dung - Vì Cộng Đồng Không Ma Túy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div class="brand-text">
+          Vì Cộng Đồng Không Ma Túy
+          <span>Trang quản trị dành cho giáo viên</span>
+        </div>
+      </a>
+      <button id="navToggle" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Trang chủ</a>
+        <a href="./van-ban.html">Văn bản</a>
+        <a href="./story.html">Story</a>
+        <a href="./video.html">Video</a>
+        <a href="./trac-nghiem.html">Trắc nghiệm</a>
+        <a href="./boc-tham.html" class="nav-boc-tham">✨ Bốc thăm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%);">
+      <div class="container">
+        <h1>⚙️ Trang quản trị nội dung (Tự động cập nhật)</h1>
+        <p>Danh sách liên kết tự động quét từ kho tài liệu <code>content/</code> và công cụ tạo nhanh tệp câu hỏi <code>.json</code> cho video.</p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 48px;">
+      <!-- Hướng dẫn nhanh cho giáo viên -->
+      <div class="alert alert-info">
+        📌 <strong>Hướng dẫn thêm nội dung mới:</strong> Muốn thêm nội dung: tải file vào đúng thư mục <code>content/...</code> trên GitHub
+        (<strong>Add file &gt; Upload files</strong>), đợi 1 đến 2 phút để trang tự cập nhật.
+        <div style="margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://github.com/Lienxonhoc/phong-chong-ma-tuy/tree/main/content" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">📂 Mở thư mục content/ trên GitHub</a>
+          <a href="./boc-tham.html" class="btn btn-accent btn-sm">✨ Mở trang Bốc thăm học sinh</a>
+        </div>
+      </div>
+
+      <!-- Thống kê thời điểm tạo manifest & tìm kiếm chung -->
+      <div class="toolbar" style="align-items: center;">
+        <input
+          type="search"
+          id="adminSearch"
+          class="input search-input"
+          placeholder="Tìm kiếm nhanh trên cả 4 chuyên mục (tên bài, tên file...)"
+          aria-label="Tìm kiếm chung trong trang quản trị"
+        >
+        <div id="manifestTime" class="badge badge-blue" style="padding: 8px 12px;">Đang tải manifest...</div>
+      </div>
+
+      <!-- Thẻ tổng số lượng 4 nhóm -->
+      <div class="grid-4" style="margin-bottom: 26px;">
+        <div class="card">
+          <span class="badge">content/van-ban/</span>
+          <h3 style="margin: 10px 0 4px;" id="countVanBan">0 mục</h3>
+          <span style="font-size: 0.86rem; color: var(--text-muted);">Văn bản pháp luật</span>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">content/story/</span>
+          <h3 style="margin: 10px 0 4px;" id="countStory">0 mục</h3>
+          <span style="font-size: 0.86rem; color: var(--text-muted);">Story (PowerPoint)</span>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">content/video/</span>
+          <h3 style="margin: 10px 0 4px;" id="countVideo">0 mục</h3>
+          <span style="font-size: 0.86rem; color: var(--text-muted);">Video tuyên truyền</span>
+        </div>
+        <div class="card">
+          <span class="badge badge-purple">content/trac-nghiem/</span>
+          <h3 style="margin: 10px 0 4px;" id="countQuiz">0 mục</h3>
+          <span style="font-size: 0.86rem; color: var(--text-muted);">Bộ đề trắc nghiệm</span>
+        </div>
+      </div>
+
+      <!-- 4 nhóm liên kết tự động -->
+      <div id="adminGroups" class="grid-2" style="margin-bottom: 40px;"></div>
+
+      <!-- Công cụ tạo file .json câu hỏi cho video -->
+      <section class="card" aria-labelledby="jsonToolHeading" style="padding: 26px;">
+        <h2 id="jsonToolHeading" style="margin: 0 0 6px;">🛠️ Công cụ tạo file .json câu hỏi cho Video</h2>
+        <p style="margin: 0 0 20px; color: var(--text-muted);">
+          Giáo viên điền thông tin video và các câu hỏi dưới đây, sau đó bấm <strong>Tải file .json về</strong> rồi tải lên thư mục <code>content/video/</code> trên GitHub.
+        </p>
+
+        <form id="videoJsonForm">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="vjTitle">Tiêu đề video *</label>
+              <input id="vjTitle" class="input" type="text" required placeholder="Ví dụ: Kỹ năng từ chối thuốc lá điện tử cho học sinh">
+            </div>
+
+            <div class="form-field">
+              <label for="vjSource">Nguồn video *</label>
+              <select id="vjSource" class="select">
+                <option value="youtube">YouTube (dán link hoặc ID YouTube)</option>
+                <option value="mp4">File MP4 trong content/video/</option>
+              </select>
+            </div>
+
+            <div class="form-field" id="vjYoutubeWrap">
+              <label for="vjYoutube">Link YouTube hoặc YouTube ID *</label>
+              <input id="vjYoutube" class="input" type="text" placeholder="Ví dụ: https://youtu.be/A_frdvO7f44 hoặc A_frdvO7f44">
+            </div>
+
+            <div class="form-field" id="vjMp4Wrap" style="display: none;">
+              <label for="vjMp4Path">Đường dẫn tương đối file MP4 *</label>
+              <input id="vjMp4Path" class="input" type="text" placeholder="Ví dụ: ./content/video/ten-video.mp4">
+            </div>
+
+            <div class="form-field">
+              <label for="vjThreshold">Ngưỡng % xem để mở câu hỏi (để trống = dùng mặc định config.js)</label>
+              <input id="vjThreshold" class="input" type="number" min="1" max="100" placeholder="Mặc định: 90">
+            </div>
+
+            <div class="form-field">
+              <label for="vjFileName">Tên file .json khi tải về (không dấu)</label>
+              <input id="vjFileName" class="input" type="text" placeholder="Tự động tạo từ tiêu đề">
+            </div>
+
+            <div class="form-field full">
+              <label for="vjDesc">Mô tả ngắn cho video</label>
+              <textarea id="vjDesc" class="textarea" rows="2" placeholder="Tóm tắt nội dung chính của video..."></textarea>
+            </div>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 22px 0;">
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+            <h3 style="margin: 0;">Danh sách câu hỏi đi kèm video</h3>
+            <button id="addQuestionBtn" type="button" class="btn btn-outline btn-sm">➕ Thêm câu hỏi</button>
+          </div>
+
+          <div id="questionEditors"></div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;">
+            <button id="downloadJsonBtn" type="submit" class="btn btn-primary">⬇ Tải file .json về</button>
+            <button id="copyJsonBtn" type="button" class="btn btn-outline">📋 Sao chép JSON</button>
+          </div>
+        </form>
+
+        <div style="margin-top: 22px;">
+          <label style="display: block; font-weight: 700; margin-bottom: 8px;">Xem trước nội dung JSON:</label>
+          <pre id="jsonPreview" class="json-preview"></pre>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© Vì Cộng Đồng Không Ma Túy — Trang quản trị</span>
+        <span><a href="./index.html" style="color: #5eead4;">Quay về Trang chủ</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/admin.js"></script>
+</body>
+</html>

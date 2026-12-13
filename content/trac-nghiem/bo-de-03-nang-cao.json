@@ -1,0 +1,62 @@
+{
+  "title": "Bộ đề 3: Pháp luật và trách nhiệm cộng đồng phòng, chống ma túy",
+  "capDo": "Nâng cao",
+  "moTa": "Kiểm tra hiểu biết sâu hơn về quy định của Luật Phòng, chống ma túy năm 2021, trách nhiệm gia đình, nhà trường và quyền, nghĩa vụ của công dân.",
+  "cauHoi": [
+    {
+      "noiDung": "Theo Luật Phòng, chống ma túy năm 2021, hành vi nào sau đây thuộc danh mục các hành vi bị nghiêm cấm?",
+      "luaChon": {
+        "A": "Tuyên truyền, giáo dục kiến thức phòng chống ma túy trong trường học",
+        "B": "Tổ chức sử dụng, lôi kéo, cưỡng bức người khác sử dụng trái phép chất ma túy; kỳ thị người sử dụng trái phép chất ma túy hoặc người đang cai nghiện",
+        "C": "Hỗ trợ người sau cai nghiện hòa nhập cộng đồng",
+        "D": "Tố giác hành vi mua bán trái phép chất ma túy với cơ quan công an"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Điều 5 Luật Phòng, chống ma túy năm 2021 nghiêm cấm cả các hành vi tổ chức, lôi kéo sử dụng ma túy lẫn hành vi kỳ thị người sử dụng trái phép chất ma túy, người cai nghiện và người sau cai nghiện."
+    },
+    {
+      "noiDung": "Theo quy định của Luật Phòng, chống ma túy năm 2021, nhà trường và cơ sở giáo dục có trách nhiệm nào sau đây?",
+      "luaChon": {
+        "A": "Chỉ tổ chức giảng dạy văn hóa, không liên quan đến công tác phòng ngừa ma túy",
+        "B": "Tổ chức giáo dục, tuyên truyền phòng chống ma túy; quản lý chặt chẽ, ngăn chặn học sinh tham gia tệ nạn; phối hợp với gia đình và địa phương khi phát hiện trường hợp vi phạm",
+        "C": "Giữ kín mọi thông tin và không báo cho phụ huynh nếu phát hiện học sinh sử dụng ma túy",
+        "D": "Đuổi học ngay lập tức mà không cần phối hợp quản lý, giáo dục"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Điều 8 Luật Phòng, chống ma túy 2021 quy định rõ trách nhiệm của cơ sở giáo dục trong tuyên truyền, giáo dục kỹ năng, quản lý học sinh và phối hợp chặt chẽ với gia đình, cơ quan chức năng."
+    },
+    {
+      "noiDung": "Đối với người từ đủ 12 tuổi đến dưới 18 tuổi nghiện ma túy, chính sách của Nhà nước quy định như thế nào?",
+      "luaChon": {
+        "A": "Không áp dụng bất kỳ hình thức cai nghiện hay hỗ trợ nào",
+        "B": "Ưu tiên cai nghiện tự nguyện tại gia đình, cộng đồng hoặc cơ sở cai nghiện; nếu đưa vào cơ sở cai nghiện bắt buộc thì không coi là xử lý vi phạm hành chính và vẫn bảo đảm quyền học văn hóa",
+        "C": "Bắt buộc phải nghỉ học vĩnh viễn",
+        "D": "Chỉ xử phạt tiền đối với gia đình"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Điều 33 Luật Phòng, chống ma túy năm 2021 thể hiện tính nhân văn: việc đưa người từ đủ 12 đến dưới 18 tuổi đi cai nghiện bắt buộc không coi là xử lý vi phạm hành chính, đồng thời tạo điều kiện để các em tiếp tục học văn hóa, học nghề."
+    },
+    {
+      "noiDung": "Cá nhân phát hiện hành vi trồng cây có chứa chất ma túy hoặc tàng trữ, mua bán trái phép chất ma túy có nghĩa vụ và quyền lợi gì?",
+      "luaChon": {
+        "A": "Kịp thời cung cấp thông tin cho cơ quan công an hoặc chính quyền; được Nhà nước bảo vệ và giữ bí mật thông tin người tố giác",
+        "B": "Tự ý thu giữ tang vật mang về nhà",
+        "C": "Không có quyền thông báo cho cơ quan chức năng",
+        "D": "Bắt buộc phải công khai danh tính trên phương tiện truyền thông"
+      },
+      "dapAnDung": "A",
+      "giaiThich": "Điều 6 Luật Phòng, chống ma túy năm 2021 quy định công dân có trách nhiệm phát hiện, cung cấp kịp thời thông tin về tội phạm, tệ nạn ma túy và được cơ quan nhà nước bảo vệ, giữ bí mật thông tin."
+    },
+    {
+      "noiDung": "Mục tiêu trọng tâm của Chương trình phòng, chống ma túy trong thanh, thiếu niên đến năm 2030 (Quyết định 140/QĐ-TTg) đối với môi trường học đường là gì?",
+      "luaChon": {
+        "A": "Chỉ tập trung kiểm tra các trường đại học lớn",
+        "B": "Trang bị kiến thức, kỹ năng phòng ngừa ma túy cho học sinh, sinh viên; xây dựng trường học an toàn, lành mạnh, không có ma túy và đẩy mạnh truyền thông số",
+        "C": "Hạn chế học sinh sử dụng internet hoàn toàn",
+        "D": "Thay thế toàn bộ môn học chính khóa bằng hoạt động ngoại khóa"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Quyết định 140/QĐ-TTg nhấn mạnh nâng cao nhận thức, kỹ năng tự bảo vệ cho thanh thiếu niên, đa dạng hóa hình thức tuyên truyền (kể cả nền tảng số) và xây dựng môi trường học đường không ma túy."
+    }
+  ]
+}

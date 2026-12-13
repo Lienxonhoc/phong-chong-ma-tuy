@@ -1,0 +1,62 @@
+{
+  "title": "Bộ đề 1: Kiến thức cơ bản về phòng, chống ma túy",
+  "capDo": "Cơ bản",
+  "moTa": "Giúp học sinh nắm vững các khái niệm nền tảng về chất ma túy, tác hại ban đầu và cách nói không an toàn.",
+  "cauHoi": [
+    {
+      "noiDung": "Theo Luật Phòng, chống ma túy năm 2021, chất ma túy là gì?",
+      "luaChon": {
+        "A": "Bất kỳ loại thực phẩm nào có vị ngọt",
+        "B": "Chất gây nghiện, chất hướng thần được quy định trong danh mục chất ma túy do Chính phủ ban hành",
+        "C": "Các loại thuốc bổ bán tự do ngoài hiệu thuốc",
+        "D": "Chỉ bao gồm thuốc phiện có nguồn gốc tự nhiên"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Khoản 2 Điều 2 Luật Phòng, chống ma túy năm 2021 định nghĩa chất ma túy là chất gây nghiện, chất hướng thần được quy định trong danh mục do Chính phủ ban hành."
+    },
+    {
+      "noiDung": "Khẩu hiệu hành động đúng đắn nhất của học sinh trước cám dỗ ma túy là gì?",
+      "luaChon": {
+        "A": "Thử một lần rồi thôi",
+        "B": "Không thử, không giữ, không sử dụng ma túy dù chỉ một lần",
+        "C": "Dùng vào dịp lễ hội thì không sao",
+        "D": "Chỉ tránh các loại ma túy tiêm chích"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Ma túy tổng hợp có thể gây lệ thuộc thần kinh và tổn thương não bộ ngay từ những lần sử dụng đầu tiên. Nguyên tắc vàng là tuyệt đối không thử dù chỉ một lần."
+    },
+    {
+      "noiDung": "Tác hại trực tiếp và nguy hiểm nhất của ma túy đối với sức khỏe học sinh là gì?",
+      "luaChon": {
+        "A": "Giúp tăng cường trí nhớ tạm thời",
+        "B": "Phá hủy hệ thần kinh trung ương, gây ảo giác, rối loạn hành vi và suy kiệt cơ thể",
+        "C": "Chỉ làm mệt mỏi nhẹ trong vài phút",
+        "D": "Không ảnh hưởng đến khả năng học tập"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Ma túy tác động trực tiếp lên não bộ, làm suy giảm trí nhớ, gây ảo giác, loạn thần, tổn thương tim mạch, gan, phổi và có thể dẫn đến tử vong do sốc thuốc."
+    },
+    {
+      "noiDung": "Ngày Toàn dân phòng, chống ma túy tại Việt Nam được tổ chức vào ngày nào hằng năm?",
+      "luaChon": {
+        "A": "Ngày 01 tháng 6",
+        "B": "Ngày 26 tháng 6",
+        "C": "Ngày 20 tháng 11",
+        "D": "Ngày 02 tháng 9"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Ngày 26/6 hằng năm là Ngày Quốc tế phòng, chống ma túy và cũng là Ngày Toàn dân phòng, chống ma túy tại Việt Nam (theo Quyết định 93/2001/QĐ-TTg)."
+    },
+    {
+      "noiDung": "Khi phát hiện bạn cùng lớp có dấu hiệu bị người lạ dụ dỗ sử dụng chất lạ gần cổng trường, em nên làm gì?",
+      "luaChon": {
+        "A": "Quay video đăng lên mạng xã hội để câu lượt xem",
+        "B": "Lờ đi vì sợ liên lụy",
+        "C": "Khuyên bạn tránh xa và báo ngay cho thầy cô, ban giám hiệu hoặc cha mẹ",
+        "D": "Tự mình đi đối chất trực tiếp với người lạ"
+      },
+      "dapAnDung": "C",
+      "giaiThich": "Báo tin kịp thời cho thầy cô, phụ huynh hoặc lực lượng chức năng vừa đảm bảo an toàn cho bản thân, vừa giúp bảo vệ bạn bè kịp thời."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Bộ đề 2: Nhận diện ma túy mới và kỹ năng phòng tránh",
+  "capDo": "Trung bình",
+  "moTa": "Rèn luyện khả năng nhận diện các chiêu trò ngụy trang ma túy mới và xử lý tình huống thực tế trong đời sống học đường.",
+  "cauHoi": [
+    {
+      "noiDung": "Vì sao thuốc lá điện tử không rõ nguồn gốc đặc biệt nguy hiểm đối với học sinh?",
+      "luaChon": {
+        "A": "Vì dung dịch tinh dầu dễ bị pha trộn cần sa tổng hợp hoặc ma túy mới mà mắt thường không thể phân biệt",
+        "B": "Vì giá thành quá cao so với học sinh",
+        "C": "Vì chỉ có mùi hương khó chịu",
+        "D": "Vì làm ố vàng sách vở"
+      },
+      "dapAnDung": "A",
+      "giaiThich": "Nhiều vụ ngộ độc học sinh thời gian qua xuất phát từ việc hút thuốc lá điện tử chứa tinh dầu bị tẩm cần sa tổng hợp (ADB-BUTINACA, MDMB-4en-PINACA...), gây co giật, ảo giác, thậm chí hôn mê."
+    },
+    {
+      "noiDung": "Loại sản phẩm nào sau đây từng được cơ quan công an cảnh báo có chứa chất ma túy trá hình?",
+      "luaChon": {
+        "A": "Gói bột giải khát in hình bắt mắt ('nước vui'), kẹo cần sa, bánh ngọt 'lười', thảo mộc khô ('cỏ Mỹ')",
+        "B": "Nước lọc đóng chai có tem kiểm định hợp pháp tại căng-tin trường",
+        "C": "Sữa tươi tiệt trùng có nhãn mác rõ ràng của doanh nghiệp uy tín",
+        "D": "Trái cây tươi rửa sạch tại nhà"
+      },
+      "dapAnDung": "A",
+      "giaiThich": "Các đối tượng tội phạm thường đóng gói ma túy dưới dạng 'nước vui' (Crispy Fruit, Chali...), kẹo dẻo, sô-cô-la hoặc thảo mộc tẩm hóa chất không rõ nguồn gốc."
+    },
+    {
+      "noiDung": "Trong buổi sinh nhật bạn bè, một người đưa cho em ly nước đã mở nắp sẵn và nói 'uống đi cho vui, nước trái cây thôi'. Phản ứng an toàn nhất là gì?",
+      "luaChon": {
+        "A": "Uống một ngụm nhỏ để giữ phép lịch sự",
+        "B": "Từ chối lịch sự nhưng dứt khoát, chỉ dùng đồ uống tự mình mở nắp hoặc rõ nguồn gốc",
+        "C": "Nhờ bạn khác uống thử trước",
+        "D": "Uống hết rồi nhanh chóng đi về"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Một nguyên tắc tự bảo vệ quan trọng là không sử dụng đồ ăn, thức uống đã mở sẵn, bị khuất tầm mắt hoặc do người không tin cậy đưa."
+    },
+    {
+      "noiDung": "Hành vi 'cầm hộ' hoặc 'giao giúp' một gói hàng nhỏ không rõ bên trong để nhận tiền công cao trên mạng xã hội có nguy cơ gì?",
+      "luaChon": {
+        "A": "Không có rủi ro vì mình không biết bên trong là gì",
+        "B": "Là công việc làm thêm an toàn cho học sinh",
+        "C": "Có nguy cơ bị lợi dụng vào đường dây vận chuyển trái phép chất ma túy, đối mặt với trách nhiệm hình sự rất nặng",
+        "D": "Chỉ bị nhắc nhở hành chính nếu bị phát hiện"
+      },
+      "dapAnDung": "C",
+      "giaiThich": "Tội phạm ma túy thường dụ dỗ thanh thiếu niên vận chuyển thuê bằng tiền công cao. Vận chuyển trái phép chất ma túy là tội phạm đặc biệt nghiêm trọng theo Bộ luật Hình sự."
+    },
+    {
+      "noiDung": "Những dấu hiệu sớm nào cho thấy một học sinh có nguy cơ bị lôi kéo vào tệ nạn ma túy cần gia đình và thầy cô quan tâm kịp thời?",
+      "luaChon": {
+        "A": "Học tập đều đặn, tích cực tham gia câu lạc bộ thể thao",
+        "B": "Thay đổi tính khí thất thường, hay bỏ học, tiêu tiền bất minh, thức khuya ngủ ngày, giao du với nhóm bạn xấu",
+        "C": "Đọc nhiều sách ở thư viện trường",
+        "D": "Tham gia các hoạt động tình nguyện cuối tuần"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Sự thay đổi đột ngột về tâm lý, giờ giấc sinh hoạt, kết quả học tập, chi tiêu bất thường là các tín hiệu cảnh báo cần gia đình và nhà trường lắng nghe, tìm hiểu sớm."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Cảnh giác ma túy núp bóng thực phẩm và thuốc lá điện tử trong học đường",
+  "moTa": "Video tuyên truyền giúp học sinh và phụ huynh nhận diện các dạng ma túy mới trá hình dưới vỏ bọc bánh kẹo, nước uống, thuốc lá điện tử và kỹ năng tự bảo vệ mình.",
+  "nguon": "youtube",
+  "youtubeId": "A_frdvO7f44",
+  "cauHoi": [
+    {
+      "noiDung": "Ma túy thế hệ mới hiện nay thường trà trộn, 'núp bóng' dưới những hình thức nào để tiếp cận học sinh?",
+      "luaChon": {
+        "A": "Chỉ tồn tại dưới dạng bột trắng hoặc thuốc tiêm truyền thống",
+        "B": "Bánh kẹo, đồ uống đóng gói lạ, nước vui, tinh dầu thuốc lá điện tử",
+        "C": "Sách vở và đồ dùng học tập thông thường",
+        "D": "Chỉ xuất hiện ở các cơ sở y tế"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Các đối tượng xấu thường pha trộn chất ma túy tổng hợp vào bánh kẹo, trà sữa, nước trái cây ('nước vui'), thảo mộc và tinh dầu thuốc lá điện tử để đánh lừa sự cảnh giác của học sinh."
+    },
+    {
+      "noiDung": "Khi được người lạ hoặc bạn bè rủ rê dùng thử thuốc lá điện tử, bánh kẹo không rõ nguồn gốc, học sinh nên ứng xử thế nào?",
+      "luaChon": {
+        "A": "Thử một lần cho biết vì nghĩ một lần sẽ không gây nghiện",
+        "B": "Nhận mang về nhà rồi mới kiểm tra",
+        "C": "Kiên quyết từ chối, rời khỏi khu vực đó và báo ngay cho giáo viên hoặc phụ huynh",
+        "D": "Im lặng bỏ đi và không kể với ai để tránh rắc rối"
+      },
+      "dapAnDung": "C",
+      "giaiThich": "Không có mức độ 'thử an toàn' với ma túy. Từ chối dứt khoát và thông báo ngay cho thầy cô, cha mẹ giúp bảo vệ bản thân và ngăn chặn nguy hiểm lan sang các bạn khác."
+    },
+    {
+      "noiDung": "Biện pháp quan trọng nhất để gia đình và nhà trường cùng bảo vệ học sinh khỏi ma túy học đường là gì?",
+      "luaChon": {
+        "A": "Cấm học sinh tham gia mọi hoạt động ngoại khóa",
+        "B": "Thường xuyên trò chuyện, trang bị kiến thức nhận diện và kỹ năng từ chối, phối hợp chặt chẽ giữa gia đình - nhà trường",
+        "C": "Chỉ xử lý khi đã xảy ra sự việc nghiêm trọng",
+        "D": "Để học sinh tự tìm hiểu trên mạng xã hội không cần định hướng"
+      },
+      "dapAnDung": "B",
+      "giaiThich": "Giáo dục phòng ngừa từ sớm, đồng hành lắng nghe con em và kết nối chặt chẽ giữa phụ huynh - nhà trường là lá chắn bền vững nhất giúp học sinh tránh xa tệ nạn ma túy."
+    }
+  ]
+}

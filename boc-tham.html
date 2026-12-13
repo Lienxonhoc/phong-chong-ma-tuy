@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bốc thăm học sinh bằng cử chỉ tay - Vì Cộng Đồng Không Ma Túy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <style>
+    /* Giao diện không gian thiên hà toàn màn hình riêng cho trang Bốc thăm */
+    body.galaxy-page {
+      background: #02030a;
+      color: #f8fafc;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    body.galaxy-page .site-header {
+      background: rgba(5, 8, 22, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    body.galaxy-page .brand,
+    body.galaxy-page .nav-toggle {
+      color: #f8fafc;
+    }
+
+    body.galaxy-page .brand-text span {
+      color: #94a3b8;
+    }
+
+    body.galaxy-page .nav-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    body.galaxy-page .main-nav a {
+      color: #cbd5e1;
+    }
+
+    body.galaxy-page .main-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      body.galaxy-page .main-nav {
+        background: rgba(8, 12, 30, 0.96);
+        border-color: rgba(148, 163, 184, 0.2);
+      }
+    }
+
+    .galaxy-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background: #02030a;
+    }
+
+    #galaxyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Thanh trạng thái cử chỉ phía trên */
+    .hud-top {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(10, 15, 36, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      backdrop-filter: blur(10px);
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    .status-dot.fist { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+    .status-dot.draw { background: #34d399; box-shadow: 0 0 14px #34d399; }
+    .status-dot.point { background: #a78bfa; box-shadow: 0 0 12px #a78bfa; }
+
+    .hud-actions {
+      pointer-events: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .hud-btn:hover {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: #38bdf8;
+    }
+
+    .hud-btn.active {
+      background: #0f766e;
+      border-color: #2dd4bf;
+    }
+
+    .hud-btn.primary {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: #fde68a;
+      color: #0f172a;
+    }
+
+    /* Thông báo hướng dẫn cấp quyền camera (khi bị chặn hoặc không có webcam) */
+    .camera-banner {
+      position: absolute;
+      bottom: 64px;
+      left: 16px;
+      z-index: 26;
+      width: min(560px, calc(100% - 32px));
+      background: rgba(120, 53, 15, 0.92);
+      border: 1px solid #fbbf24;
+      color: #fef3c7;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    /* Màn hình hiển thị kết quả học sinh được bốc thăm (toàn màn hình, nổi bật giữa màn hình) */
+    .winner-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.72);
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .winner-overlay.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .winner-label {
+      font-size: clamp(1rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fde68a;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.75);
+      margin-bottom: 14px;
+    }
+
+    .winner-photo-wrap {
+      width: clamp(180px, 30vh, 300px);
+      height: clamp(180px, 30vh, 300px);
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #fde68a, #38bdf8, #c084fc);
+      box-shadow: 0 0 50px rgba(251, 191, 36, 0.55), 0 0 90px rgba(56, 189, 248, 0.4);
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .winner-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #020617;
+    }
+
+    .winner-name {
+      font-size: clamp(2.4rem, 7.5vw, 5.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow:
+        0 0 24px rgba(251, 191, 36, 0.85),
+        0 0 60px rgba(56, 189, 248, 0.75),
+        0 6px 24px rgba(0, 0, 0, 0.85);
+      max-width: 92vw;
+      word-break: break-word;
+    }
+
+    .winner-sub {
+      margin-top: 16px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    /* Thanh hướng dẫn cử chỉ ở mép dưới trái (tách riêng với khung gỡ lỗi để không bị đẩy lên giữa màn hình) */
+    .gesture-legend {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      z-index: 20;
+      max-width: calc(100% - 320px);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(8, 12, 28, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Khung gỡ lỗi nhỏ cố định ở góc dưới phải */
+    .debug-panel {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      z-index: 24;
+      width: 280px;
+      background: rgba(8, 12, 28, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    .debug-panel.open {
+      display: block;
+    }
+
+    #debugCanvas {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0f172a;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .debug-info {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      line-height: 1.5;
+    }
+
+    .debug-sim-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .debug-sim-btns button {
+      padding: 5px 6px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .debug-sim-btns button:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    /* Ngăn kéo cài đặt danh sách học sinh */
+    .settings-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(390px, 92vw);
+      z-index: 35;
+      background: rgba(10, 15, 34, 0.96);
+      border-left: 1px solid rgba(148, 163, 184, 0.28);
+      backdrop-filter: blur(16px);
+      padding: 20px;
+      overflow-y: auto;
+      transform: translateX(102%);
+      transition: transform 0.28s ease;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .settings-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.65);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #0f766e;
+      border-color: #2dd4bf;
+      color: #ffffff;
+    }
+
+    .drawer-section {
+      margin-bottom: 18px;
+    }
+
+    .drawer-section label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .dark-textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .photo-chip {
+      background: rgba(30, 41, 59, 0.75);
+      border-radius: 8px;
+      padding: 5px;
+      text-align: center;
+      font-size: 0.74rem;
+    }
+
+    .photo-chip img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #14b8a6;
+    }
+
+    @media (max-width: 768px) {
+      .gesture-legend {
+        display: none;
+      }
+      .debug-panel {
+        width: 220px;
+      }
+    }
+  </style>
+</head>
+<body class="galaxy-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div class="brand-text">
+          Vì Cộng Đồng Không Ma Túy
+          <span>Bốc thăm học sinh bằng cử chỉ tay</span>
+        </div>
+      </a>
+      <button id="navToggle" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Trang chủ</a>
+        <a href="./van-ban.html">Văn bản</a>
+        <a href="./story.html">Story</a>
+        <a href="./video.html">Video</a>
+        <a href="./trac-nghiem.html">Trắc nghiệm</a>
+        <a href="./boc-tham.html" class="nav-boc-tham active">✨ Bốc thăm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="galaxy-stage" id="galaxyStage">
+    <!-- Canvas thiên hà Hubble/JWST -->
+    <canvas id="galaxyCanvas"></canvas>
+
+    <!-- Camera chạy ẩn (không bao giờ hiện trực tiếp lên màn hình chính) -->
+    <video id="hiddenVideo" playsinline muted style="display: none;"></video>
+
+    <!-- Thanh điều khiển nhanh trên cùng -->
+    <div class="hud-top">
+      <div class="hud-pill">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="stateLabel">Trạng thái: Không có tay (Sao bay tự do)</span>
+        <span style="opacity: 0.45;">|</span>
+        <span id="remainingBadge">Còn lại: 0/0</span>
+      </div>
+
+      <div class="hud-actions">
+        <button id="manualDrawBtn" type="button" class="hud-btn primary" title="Phím tắt: Space">✨ Bốc thăm (Space)</button>
+        <button id="openSettingsBtn" type="button" class="hud-btn">👥 Danh sách học sinh</button>
+        <button id="toggleDebugBtn" type="button" class="hud-btn">🛠️ Chế độ gỡ lỗi</button>
+        <button id="fullscreenStageBtn" type="button" class="hud-btn">⛶ Toàn màn hình</button>
+      </div>
+    </div>
+
+    <!-- Thông báo hướng dẫn cấp quyền camera bằng tiếng Việt -->
+    <div id="cameraBanner" class="camera-banner" role="alert">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+        <div id="cameraBannerText"></div>
+        <button id="closeBannerBtn" type="button" class="hud-btn" style="padding: 4px 9px;">✕</button>
+      </div>
+    </div>
+
+    <!-- Kết quả học sinh được chọn hiện lớn giữa màn hình -->
+    <div id="winnerOverlay" class="winner-overlay" aria-live="polite">
+      <div class="winner-label">🌟 Học sinh được chọn 🌟</div>
+      <div id="winnerPhotoWrap" class="winner-photo-wrap">
+        <img id="winnerPhoto" src="" alt="Ảnh học sinh được chọn">
+      </div>
+      <div id="winnerName" class="winner-name"></div>
+      <div id="winnerSub" class="winner-sub">Nắm tay lại hoặc đưa tay ra khỏi khung hình rồi xòe 5 ngón để bốc lượt mới</div>
+    </div>
+
+    <!-- Chú thích cử chỉ ở góc dưới trái -->
+    <div class="gesture-legend">
+      <span>🌌 <strong>Không có tay:</strong> Sao đổi hướng mỗi ~3 giây</span>
+      <span>☝️ <strong>Chỉ ngón trỏ:</strong> Sao bay theo hướng chỉ</span>
+      <span>✊ <strong>Nắm tay:</strong> Tụ thành thiên hà xoắn ốc</span>
+      <span>🖐️ <strong>Xòe 5 ngón:</strong> Bốc thăm học sinh</span>
+    </div>
+
+    <!-- Khung camera & khớp tay khi bật Chế độ gỡ lỗi (góc dưới phải) -->
+    <div id="debugPanel" class="debug-panel">
+      <canvas id="debugCanvas" width="320" height="240"></canvas>
+      <div id="debugInfo" class="debug-info">
+        Trạng thái: Đang khởi tạo...<br>
+        Số ngón tay: 0 · FPS: 0
+      </div>
+      <div class="debug-sim-btns" title="Dùng để kiểm tra nhanh 5 trạng thái khi không có webcam">
+        <button type="button" data-sim="IDLE_DRIFT">1. Không có tay</button>
+        <button type="button" data-sim="HAND_POINTING">2. Chỉ ngón trỏ</button>
+        <button type="button" data-sim="FIST_GALAXY">3. Nắm tay</button>
+        <button type="button" data-sim="OPEN_HAND_DRAW">4. Xòe 5 ngón</button>
+      </div>
+    </div>
+
+    <!-- Ngăn kéo quản lý danh sách học sinh & chế độ Tên / Ảnh -->
+    <aside id="settingsDrawer" class="settings-drawer" aria-label="Cài đặt danh sách học sinh">
+      <div class="drawer-header">
+        <h2>👥 Danh sách học sinh</h2>
+        <button id="closeSettingsBtn" type="button" class="hud-btn" style="padding: 6px 10px;">✕ Đóng</button>
+      </div>
+
+      <div class="drawer-section">
+        <label>Chế độ hiển thị</label>
+        <div class="mode-switch">
+          <button id="modeNameBtn" type="button" class="mode-btn active">📝 Chế độ Tên</button>
+          <button id="modePhotoBtn" type="button" class="mode-btn">🖼️ Chế độ Ảnh</button>
+        </div>
+      </div>
+
+      <!-- Khu vực Chế độ Tên -->
+      <div id="nameModeBox" class="drawer-section">
+        <label for="studentNamesInput">Nhập danh sách tên (mỗi dòng một học sinh)</label>
+        <textarea id="studentNamesInput" class="dark-textarea" placeholder="Nguyễn Minh Anh&#10;Trần Bảo Khang&#10;Lê Thu Hà..."></textarea>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+          <button id="saveNamesBtn" type="button" class="hud-btn active" style="flex: 1;">💾 Lưu danh sách</button>
+          <label class="hud-btn" style="margin: 0; cursor: pointer;">
+            📂 Tải file .txt/.csv
+            <input id="importTextFile" type="file" accept=".txt,.csv" style="display: none;">
+          </label>
+        </div>
+      </div>
+
+      <!-- Khu vực Chế độ Ảnh -->
+      <div id="photoModeBox" class="drawer-section" style="display: none;">
+        <label>Chọn nhiều file ảnh học sinh (tên lấy từ tên file)</label>
+        <p style="margin: 0 0 10px; font-size: 0.82rem; color: #94a3b8;">
+          Ví dụ file <code>nguyen-minh-anh.jpg</code> sẽ hiện tên <strong>Nguyen minh anh</strong>. Ảnh chỉ lưu tạm trong trình duyệt, không gửi lên mạng.
+        </p>
+        <label class="hud-btn active" style="display: inline-flex; cursor: pointer;">
+          🖼️ Chọn nhiều ảnh học sinh
+          <input id="importPhotoFiles" type="file" accept="image/*" multiple style="display: none;">
+        </label>
+        <div id="photoCountText" style="margin-top: 8px; font-size: 0.84rem; color: #cbd5e1;">Chưa chọn ảnh nào.</div>
+        <div id="photoPreviewGrid" class="photo-grid"></div>
+      </div>
+
+      <!-- Tùy chọn lượt bốc thăm -->
+      <div class="drawer-section" style="border-top: 1px solid rgba(148,163,184,0.2); padding-top: 14px;">
+        <label class="checkbox-row">
+          <input type="checkbox" id="noRepeatCheckbox" checked>
+          <span>Không lặp lại học sinh đã được gọi</span>
+        </label>
+        <div id="drawerStats" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;"></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="resetRoundBtn" type="button" class="hud-btn" style="flex: 1;">🔄 Đặt lại lượt</button>
+          <button id="retryCameraBtn" type="button" class="hud-btn" style="flex: 1;">📷 Bật lại Camera</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MediaPipe Hands từ CDN jsDelivr -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="./config.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/boc-tham.js"></script>
+</body>
+</html>

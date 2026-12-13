@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem Video - Vì Cộng Đồng Không Ma Túy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div class="brand-text">
+          Vì Cộng Đồng Không Ma Túy
+          <span>Học sinh · Phụ huynh · Nhà trường</span>
+        </div>
+      </a>
+      <button id="navToggle" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Trang chủ</a>
+        <a href="./van-ban.html">Văn bản</a>
+        <a href="./story.html">Story</a>
+        <a href="./video.html" class="active">Video</a>
+        <a href="./trac-nghiem.html">Trắc nghiệm</a>
+        <a href="./boc-tham.html" class="nav-boc-tham">✨ Bốc thăm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 26px; padding-bottom: 48px;">
+    <div style="margin-bottom: 16px;">
+      <a href="./video.html" class="btn btn-outline btn-sm">← Quay lại danh sách Video</a>
+    </div>
+
+    <div id="videoErrorBox" class="alert alert-danger" style="display: none;"></div>
+
+    <div id="videoContentWrap" style="display: none; max-width: 920px; margin: 0 auto;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+        <span id="videoSourceBadge" class="badge badge-blue">Video</span>
+        <span id="videoThresholdBadge" class="badge badge-amber">Cần xem tối thiểu 90%</span>
+      </div>
+
+      <h1 id="videoTitle" style="margin: 0 0 10px; font-size: clamp(1.4rem, 2.8vw, 2rem);"></h1>
+      <p id="videoDesc" style="margin: 0 0 20px; color: var(--text-muted);"></p>
+
+      <!-- Khung trình phát video (MP4 hoặc YouTube IFrame API) -->
+      <div id="playerFrame" class="player-frame"></div>
+
+      <!-- Thanh tiến độ ĐÃ THỰC SỰ XEM (không tính tua) -->
+      <div class="watch-progress-box">
+        <div class="progress-header">
+          <span id="watchStatusText">Hãy xem video ít nhất 90% để mở câu hỏi</span>
+          <span id="watchPercentText" style="color: var(--primary);">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="watchProgressFill" class="progress-fill"></div>
+          <div id="watchThresholdMarker" class="progress-marker" title="Ngưỡng mở câu hỏi"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
+          <span id="watchDetailText">Hệ thống chỉ tính thời lượng thực sự đã phát, không tính đoạn tua bỏ qua.</span>
+          <button id="resetProgressBtn" type="button" class="btn btn-outline btn-sm">↺ Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <!-- Khu vực câu hỏi trắc nghiệm đi kèm video -->
+      <section aria-labelledby="questionsHeading">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+          <h2 id="questionsHeading" style="margin: 0;">📝 Câu hỏi kiểm tra sau khi xem video</h2>
+          <span id="quizScoreSummary" class="badge badge-green" style="display: none;"></span>
+        </div>
+        <div id="questionsContainer"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© Vì Cộng Đồng Không Ma Túy</span>
+        <span><a href="./index.html" style="color: #5eead4;">Trang chủ</a> · <a href="./admin.html" style="color: #94a3b8;">Quản trị</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/video-xem.js"></script>
+</body>
+</html>

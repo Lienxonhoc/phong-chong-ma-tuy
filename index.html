@@ -1,23 +1,216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chung Tay Phòng, Chống Ma Túy – Cổng Giáo Dục & Tuyên Truyền Cộng Đồng</title>
-    <meta
-      name="description"
-      content="Cổng thông tin giáo dục, tuyên truyền phòng, chống ma túy: tra cứu văn bản pháp luật chính thống, 10 truyện tranh minh họa, phim hoạt hình và trắc nghiệm kiến thức tương tác."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-200 selection:text-blue-950">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vì Cộng Đồng Không Ma Túy - Tuyên truyền phòng, chống ma túy</title>
+  <meta name="description" content="Cổng thông tin tuyên truyền phòng, chống ma túy dành cho học sinh, phụ huynh và nhà trường.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <!-- Thanh điều hướng chung -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div class="brand-text">
+          Vì Cộng Đồng Không Ma Túy
+          <span>Học sinh · Phụ huynh · Nhà trường</span>
+        </div>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html" class="active">Trang chủ</a>
+        <a href="./van-ban.html">Văn bản</a>
+        <a href="./story.html">Story</a>
+        <a href="./video.html">Video</a>
+        <a href="./trac-nghiem.html">Trắc nghiệm</a>
+        <a href="./boc-tham.html" class="nav-boc-tham">✨ Bốc thăm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner mở đầu -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">🌿 Trường học an toàn · Tuổi trẻ lành mạnh</div>
+          <h1>Chung tay xây dựng cộng đồng không ma túy</h1>
+          <p>
+            Kho tài liệu trực quan gồm văn bản pháp luật, truyện trình chiếu PowerPoint, video kèm câu hỏi kiểm tra
+            và bài trắc nghiệm tương tác giúp học sinh, phụ huynh và giáo viên trang bị kỹ năng phòng tránh ma túy hiệu quả.
+          </p>
+          <div class="hero-actions">
+            <a href="./video.html" class="btn btn-white">▶ Học qua Video</a>
+            <a href="./trac-nghiem.html" class="btn btn-outline-white">📝 Làm Trắc nghiệm</a>
+            <a href="./boc-tham.html" class="btn btn-outline-white">✨ Bốc thăm lớp học</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Thông điệp 3 không">
+          <h3>🎯 Thông điệp "3 KHÔNG" học đường</h3>
+          <ul class="hero-list">
+            <li><strong>1.</strong> <span><strong>Không thử</strong> ma túy, thuốc lá điện tử, bánh kẹo lạ dù chỉ một lần.</span></li>
+            <li><strong>2.</strong> <span><strong>Không giữ, không vận chuyển</strong> hộ gói hàng không rõ nguồn gốc.</span></li>
+            <li><strong>3.</strong> <span><strong>Không im lặng</strong> — chia sẻ ngay với thầy cô, cha mẹ khi gặp nguy cơ.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4 chuyên mục nội dung chính -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Khám phá 4 chuyên mục tuyên truyền</h2>
+            <p>Nội dung được cập nhật tự động từ kho tài liệu của nhà trường, dễ sử dụng trên điện thoại và máy chiếu.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <!-- Thẻ 1: Văn bản pháp luật -->
+          <a href="./van-ban.html" class="card card-hover category-card">
+            <div class="category-icon icon-teal" aria-hidden="true">📜</div>
+            <h3>Văn bản pháp luật</h3>
+            <p>Tra cứu Luật Phòng, chống ma túy, Nghị định, Quyết định và tài liệu hướng dẫn chính thức.</p>
+            <div class="category-meta">
+              <span data-manifest-count="van-ban" data-unit="văn bản">Đang tải...</span>
+              <span>Xem ngay →</span>
+            </div>
+          </a>
+
+          <!-- Thẻ 2: Story PowerPoint -->
+          <a href="./story.html" class="card card-hover category-card">
+            <div class="category-icon icon-amber" aria-hidden="true">📖</div>
+            <h3>Story (PowerPoint)</h3>
+            <p>Câu chuyện học đường, bài giảng sinh hoạt lớp dạng trình chiếu xem trực tiếp toàn màn hình.</p>
+            <div class="category-meta">
+              <span data-manifest-count="story" data-unit="bài trình chiếu">Đang tải...</span>
+              <span>Mở xem →</span>
+            </div>
+          </a>
+
+          <!-- Thẻ 3: Video & Câu hỏi -->
+          <a href="./video.html" class="card card-hover category-card">
+            <div class="category-icon icon-blue" aria-hidden="true">🎬</div>
+            <h3>Video tuyên truyền</h3>
+            <p>Xem phim ngắn, phóng sự cảnh báo ma túy thế hệ mới và mở khóa câu hỏi sau khi xem đủ thời lượng.</p>
+            <div class="category-meta">
+              <span data-manifest-count="video" data-unit="video">Đang tải...</span>
+              <span>Xem video →</span>
+            </div>
+          </a>
+
+          <!-- Thẻ 4: Trắc nghiệm -->
+          <a href="./trac-nghiem.html" class="card card-hover category-card">
+            <div class="category-icon icon-purple" aria-hidden="true">✅</div>
+            <h3>Trắc nghiệm kiến thức</h3>
+            <p>Bộ câu hỏi theo 3 cấp độ Cơ bản, Trung bình, Nâng cao kèm chấm điểm và giải thích chi tiết.</p>
+            <div class="category-meta">
+              <span data-manifest-count="trac-nghiem" data-unit="bộ đề">Đang tải...</span>
+              <span>Thử sức →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khối nổi bật cho công cụ lớp học: Bốc thăm thiên hà -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="card" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%); color: #ffffff; border: none; padding: 30px;">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <span class="badge" style="background: rgba(255,255,255,0.16); color: #fde68a; margin-bottom: 12px;">🌌 Công cụ tương tác giờ sinh hoạt lớp</span>
+              <h2 style="margin: 0 0 10px; font-size: 1.65rem;">Bốc thăm học sinh bằng cử chỉ tay</h2>
+              <p style="margin: 0 0 18px; color: #e2e8f0;">
+                Sử dụng webcam nhận diện cử chỉ tay trên nền thiên hà sống động: chỉ ngón tay điều hướng sao,
+                nắm tay tạo thiên hà xoắn ốc và xòe 5 ngón tay để bốc thăm ngẫu nhiên học sinh trả lời câu hỏi!
+              </p>
+              <a href="./boc-tham.html" class="btn btn-accent">🚀 Mở màn hình Bốc thăm</a>
+            </div>
+            <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 18px; font-size: 0.94rem;">
+              <p style="margin: 0 0 8px;"><strong>🖐️ Cử chỉ trực quan trên máy chiếu:</strong></p>
+              <p style="margin: 0 0 6px;">• Không có tay: Các vì sao bay tự do đổi hướng mượt mà.</p>
+              <p style="margin: 0 0 6px;">• Chỉ ngón trỏ: Dòng sao bay theo hướng tay chỉ.</p>
+              <p style="margin: 0 0 6px;">• Nắm tay: Tụ lại thành thiên hà xoắn ốc rực rỡ.</p>
+              <p style="margin: 0;">• Xòe đủ 5 ngón: Nổ sao và hiện tên/ảnh học sinh được chọn!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Góc hỗ trợ nhanh cho phụ huynh & học sinh -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="margin-top: 0;">👨‍👩‍👧‍👦 Dành cho Phụ huynh</h3>
+            <p style="color: var(--text-muted); margin-bottom: 0;">
+              Lắng nghe con mỗi ngày, chú ý những thay đổi bất thường về giờ giấc, bạn bè và cùng con tìm hiểu các dạng ma túy trá hình.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0;">🎒 Dành cho Học sinh</h3>
+            <p style="color: var(--text-muted); margin-bottom: 0;">
+              Tự tin nói "KHÔNG" trước lời mời gọi dùng thử chất lạ; tích cực tham gia thể thao, câu lạc bộ và hoạt động tập thể lành mạnh.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0;">📞 Đường dây nóng hỗ trợ</h3>
+            <p style="color: var(--text-muted); margin-bottom: 0;">
+              <strong>111</strong> — Tổng đài Quốc gia bảo vệ trẻ em (miễn phí 24/7).<br>
+              <strong>113</strong> — Cảnh sát phản ứng nhanh khi phát hiện hành vi vi phạm.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>🛡️ Vì Cộng Đồng Không Ma Túy</h4>
+          <p>Trang web tuyên truyền giáo dục phòng, chống ma túy phi lợi nhuận dành cho học sinh, phụ huynh và nhà trường.</p>
+          <p>Đường dây nóng hỗ trợ khẩn cấp: <strong>111</strong> (Bảo vệ trẻ em) · <strong>113</strong> (Công an).</p>
+        </div>
+        <div>
+          <h4>Chuyên mục</h4>
+          <ul class="footer-links">
+            <li><a href="./van-ban.html">Văn bản pháp luật</a></li>
+            <li><a href="./story.html">Story (PowerPoint)</a></li>
+            <li><a href="./video.html">Video tuyên truyền</a></li>
+            <li><a href="./trac-nghiem.html">Trắc nghiệm kiến thức</a></li>
+            <li><a href="./boc-tham.html">Bốc thăm học sinh</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Dành cho giáo viên</h4>
+          <ul class="footer-links">
+            <li><a href="./admin.html">Trang quản trị nội dung</a></li>
+            <li><a href="https://github.com/Lienxonhoc/phong-chong-ma-tuy" target="_blank" rel="noopener noreferrer">Kho lưu trữ GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Vì Cộng Đồng Không Ma Túy — Chung tay bảo vệ thế hệ tương lai.</span>
+        <span>Website tĩnh chạy trên GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
 </html>

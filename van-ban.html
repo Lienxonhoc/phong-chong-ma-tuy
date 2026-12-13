@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Văn bản pháp luật - Vì Cộng Đồng Không Ma Túy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div class="brand-text">
+          Vì Cộng Đồng Không Ma Túy
+          <span>Học sinh · Phụ huynh · Nhà trường</span>
+        </div>
+      </a>
+      <button id="navToggle" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Trang chủ</a>
+        <a href="./van-ban.html" class="active">Văn bản</a>
+        <a href="./story.html">Story</a>
+        <a href="./video.html">Video</a>
+        <a href="./trac-nghiem.html">Trắc nghiệm</a>
+        <a href="./boc-tham.html" class="nav-boc-tham">✨ Bốc thăm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>📜 Văn bản pháp luật phòng, chống ma túy</h1>
+        <p>Tra cứu Luật, Nghị định, Quyết định, Thông tư và các tài liệu PDF/DOCX chính thức dành cho nhà trường, phụ huynh và học sinh.</p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 36px;">
+      <!-- Thanh tìm kiếm và lọc -->
+      <div class="toolbar">
+        <input
+          type="search"
+          id="docSearch"
+          class="input search-input"
+          placeholder="Tìm theo tên văn bản, số hiệu, cơ quan ban hành..."
+          aria-label="Tìm kiếm văn bản"
+        >
+        <select id="docTypeFilter" class="select" aria-label="Lọc theo loại văn bản">
+          <option value="all">Tất cả loại văn bản</option>
+        </select>
+      </div>
+
+      <!-- Khung xem nhanh PDF trực tiếp trong trang (hiện khi bấm xem PDF) -->
+      <div id="pdfPreviewWrap" class="story-viewer-box" style="display: none;">
+        <div class="story-viewer-bar">
+          <span id="pdfPreviewTitle" class="story-viewer-title">Xem tài liệu PDF</span>
+          <div class="story-viewer-actions">
+            <a id="pdfOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">↗ Mở tab mới</a>
+            <button id="pdfCloseBtn" type="button" class="btn btn-sm btn-outline-white">✕ Đóng</button>
+          </div>
+        </div>
+        <div class="story-iframe-wrap" style="min-height: 540px;">
+          <iframe id="pdfPreviewFrame" title="Trình xem PDF"></iframe>
+        </div>
+      </div>
+
+      <!-- Trạng thái & danh sách văn bản -->
+      <div id="docStatus" style="margin-bottom: 14px; color: var(--text-muted); font-size: 0.94rem;"></div>
+      <div id="docList" class="grid-2"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© Vì Cộng Đồng Không Ma Túy</span>
+        <span><a href="./index.html" style="color: #5eead4;">Trang chủ</a> · <a href="./admin.html" style="color: #94a3b8;">Quản trị</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/van-ban.js"></script>
+</body>
+</html>

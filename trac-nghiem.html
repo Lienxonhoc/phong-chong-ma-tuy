@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc nghiệm kiến thức - Vì Cộng Đồng Không Ma Túy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div class="brand-text">
+          Vì Cộng Đồng Không Ma Túy
+          <span>Học sinh · Phụ huynh · Nhà trường</span>
+        </div>
+      </a>
+      <button id="navToggle" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Trang chủ</a>
+        <a href="./van-ban.html">Văn bản</a>
+        <a href="./story.html">Story</a>
+        <a href="./video.html">Video</a>
+        <a href="./trac-nghiem.html" class="active">Trắc nghiệm</a>
+        <a href="./boc-tham.html" class="nav-boc-tham">✨ Bốc thăm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>✅ Trắc nghiệm kiến thức phòng, chống ma túy</h1>
+        <p>Chọn một bộ đề theo cấp độ phù hợp, trả lời từng câu hỏi để nhận giải thích ngay lập tức và xem tổng kết điểm cuối bài.</p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 40px;">
+      <!-- Màn hình 1: Chọn bộ đề -->
+      <div id="quizSelectionView">
+        <div id="quizList" class="grid-3"></div>
+      </div>
+
+      <!-- Màn hình 2: Làm bài từng câu -->
+      <div id="quizPlayView" class="quiz-shell" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+          <button id="backToListBtn" type="button" class="btn btn-outline btn-sm">← Chọn bộ đề khác</button>
+          <span id="quizBadge" class="badge">Cơ bản</span>
+        </div>
+
+        <h2 id="activeQuizTitle" style="margin: 0 0 12px;"></h2>
+
+        <!-- Thanh tiến trình câu hỏi -->
+        <div class="watch-progress-box" style="margin-top: 0;">
+          <div class="progress-header">
+            <span id="questionCounter">Câu 1 / 5</span>
+            <span id="liveScore">Điểm hiện tại: 0</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Khung câu hỏi hiện tại -->
+        <div id="questionBox" class="question-card"></div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
+          <button id="nextQuestionBtn" type="button" class="btn btn-primary" style="display: none;">Câu tiếp theo →</button>
+        </div>
+      </div>
+
+      <!-- Màn hình 3: Tổng kết điểm -->
+      <div id="quizResultView" class="quiz-shell" style="display: none;">
+        <div class="card quiz-result-box">
+          <div id="scoreCircle" class="score-circle">0/0</div>
+          <h2 id="resultHeading" style="margin: 0 0 8px;">Hoàn thành bài trắc nghiệm!</h2>
+          <p id="resultRemark" style="color: var(--text-muted); max-width: 560px; margin: 0 auto 24px;"></p>
+
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px;">
+            <button id="retryQuizBtn" type="button" class="btn btn-primary">🔄 Làm lại bộ đề này</button>
+            <button id="chooseAnotherBtn" type="button" class="btn btn-outline">📚 Chọn bộ đề khác</button>
+          </div>
+
+          <!-- Bảng ôn tập lại các câu đã làm -->
+          <div id="resultSummaryList" style="text-align: left;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© Vì Cộng Đồng Không Ma Túy</span>
+        <span><a href="./index.html" style="color: #5eead4;">Trang chủ</a> · <a href="./admin.html" style="color: #94a3b8;">Quản trị</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/trac-nghiem.js"></script>
+</body>
+</html>

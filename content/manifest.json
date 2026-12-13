@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-13T01:19:21.675Z",
+  "sections": {
+    "van-ban": [
+      {
+        "id": "luat-phong-chong-ma-tuy-2021",
+        "fileName": "luat-phong-chong-ma-tuy-2021.json",
+        "title": "Luật Phòng, chống ma túy năm 2021",
+        "type": "json",
+        "size": 605,
+        "path": "./content/van-ban/luat-phong-chong-ma-tuy-2021.json",
+        "soHieu": "73/2021/QH14",
+        "ngayBanHanh": "30/03/2021",
+        "coQuan": "Quốc hội nước CHXHCN Việt Nam",
+        "tomTat": "Quy định toàn diện về phòng, chống ma túy; quản lý người sử dụng trái phép chất ma túy; cai nghiện ma túy; trách nhiệm của cá nhân, gia đình, cơ quan, tổ chức và nhà trường trong phòng, chống ma túy. Có hiệu lực thi hành từ ngày 01/01/2022.",
+        "linkNguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?dvid=13&Keyword=73/2021/QH14",
+        "loaiVanBan": "Luật"
+      },
+      {
+        "id": "nghi-dinh-105-2021-nd-cp",
+        "fileName": "nghi-dinh-105-2021-nd-cp.json",
+        "title": "Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Phòng, chống ma túy",
+        "type": "json",
+        "size": 688,
+        "path": "./content/van-ban/nghi-dinh-105-2021-nd-cp.json",
+        "soHieu": "105/2021/NĐ-CP",
+        "ngayBanHanh": "04/12/2021",
+        "coQuan": "Chính phủ",
+        "tomTat": "Hướng dẫn chi tiết về công tác quản lý người sử dụng trái phép chất ma túy, kiểm soát các hoạt động hợp pháp liên quan đến ma túy, phối hợp giữa các cơ quan chuyên trách, gia đình và nhà trường trong tuyên truyền, giáo dục phòng ngừa tệ nạn ma túy.",
+        "linkNguon": "https://vanban.chinhphu.vn/he-thong-van-ban?keyword=105/2021/NĐ-CP",
+        "loaiVanBan": "Nghị định"
+      },
+      {
+        "id": "quyet-dinh-140-2024-qd-ttg",
+        "fileName": "quyet-dinh-140-2024-qd-ttg.json",
+        "title": "Quyết định phê duyệt Chương trình phòng, chống ma túy trong thanh, thiếu niên đến năm 2030",
+        "type": "json",
+        "size": 658,
+        "path": "./content/van-ban/quyet-dinh-140-2024-qd-ttg.json",
+        "soHieu": "140/QĐ-TTg",
+        "ngayBanHanh": "02/02/2024",
+        "coQuan": "Thủ tướng Chính phủ",
+        "tomTat": "Đề ra mục tiêu, nhiệm vụ và giải pháp đẩy mạnh tuyên truyền, giáo dục kỹ năng phòng tránh ma túy trong học sinh, sinh viên và thanh thiếu niên; xây dựng môi trường học đường an toàn, lành mạnh, không ma túy giai đoạn đến năm 2030.",
+        "linkNguon": "https://vanban.chinhphu.vn/he-thong-van-ban?keyword=140/QĐ-TTg",
+        "loaiVanBan": "Quyết định"
+      }
+    ],
+    "story": [],
+    "video": [
+      {
+        "id": "nhan-dien-ma-tuy-tra-hinh-hoc-duong",
+        "fileName": "nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
+        "title": "Cảnh giác ma túy núp bóng thực phẩm và thuốc lá điện tử trong học đường",
+        "type": "json",
+        "size": 2985,
+        "path": "./content/video/nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
+        "jsonPath": "./content/video/nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
+        "mediaPath": "",
+        "nguon": "youtube",
+        "youtubeId": "A_frdvO7f44",
+        "duongDan": "",
+        "thumbnail": "https://img.youtube.com/vi/A_frdvO7f44/hqdefault.jpg",
+        "moTa": "Video tuyên truyền giúp học sinh và phụ huynh nhận diện các dạng ma túy mới trá hình dưới vỏ bọc bánh kẹo, nước uống, thuốc lá điện tử và kỹ năng tự bảo vệ mình.",
+        "soCauHoi": 3,
+        "nguongXem": null
+      }
+    ],
+    "trac-nghiem": [
+      {
+        "id": "bo-de-01-co-ban",
+        "fileName": "bo-de-01-co-ban.json",
+        "title": "Bộ đề 1: Kiến thức cơ bản về phòng, chống ma túy",
+        "type": "json",
+        "size": 3701,
+        "path": "./content/trac-nghiem/bo-de-01-co-ban.json",
+        "capDo": "Cơ bản",
+        "moTa": "Giúp học sinh nắm vững các khái niệm nền tảng về chất ma túy, tác hại ban đầu và cách nói không an toàn.",
+        "soCauHoi": 5
+      },
+      {
+        "id": "bo-de-02-trung-binh",
+        "fileName": "bo-de-02-trung-binh.json",
+        "title": "Bộ đề 2: Nhận diện ma túy mới và kỹ năng phòng tránh",
+        "type": "json",
+        "size": 4475,
+        "path": "./content/trac-nghiem/bo-de-02-trung-binh.json",
+        "capDo": "Trung bình",
+        "moTa": "Rèn luyện khả năng nhận diện các chiêu trò ngụy trang ma túy mới và xử lý tình huống thực tế trong đời sống học đường.",
+        "soCauHoi": 5
+      },
+      {
+        "id": "bo-de-03-nang-cao",
+        "fileName": "bo-de-03-nang-cao.json",
+        "title": "Bộ đề 3: Pháp luật và trách nhiệm cộng đồng phòng, chống ma túy",
+        "type": "json",
+        "size": 5409,
+        "path": "./content/trac-nghiem/bo-de-03-nang-cao.json",
+        "capDo": "Nâng cao",
+        "moTa": "Kiểm tra hiểu biết sâu hơn về quy định của Luật Phòng, chống ma túy năm 2021, trách nhiệm gia đình, nhà trường và quyền, nghĩa vụ của công dân.",
+        "soCauHoi": 5
+      }
+    ]
+  },
+  "counts": {
+    "van-ban": 3,
+    "story": 0,
+    "video": 1,
+    "trac-nghiem": 3
+  }
+}
