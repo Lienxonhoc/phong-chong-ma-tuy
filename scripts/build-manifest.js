@@ -45,8 +45,8 @@ const SECTIONS = {
  * Ví dụ: "luat-phong-chong-ma-tuy" -> "Luat phong chong ma tuy"
  */
 function fileNameToTitle(fileName) {
-  const base = path.parse(fileName).name;
-  const cleaned = base.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const base = path.parse(fileName).name.normalize('NFC');
+  const cleaned = base.replace(/[_]+/g, ' — ').replace(/[-]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!cleaned) return base;
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }
@@ -110,7 +110,7 @@ function scanSection(sectionKey, config) {
       const ext = path.extname(entry.name).toLowerCase();
       return config.extensions.includes(ext);
     })
-    .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+    .sort((a, b) => a.name.localeCompare(b.name, 'vi', { numeric: true }));
 
   // Xử lý đặc biệt cho thư mục video: ghép cặp file .mp4/.webm với file .json cùng tên
   if (sectionKey === 'video') {

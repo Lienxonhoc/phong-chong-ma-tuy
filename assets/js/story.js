@@ -34,18 +34,46 @@ function isRunningLocally() {
 }
 
 /**
+ * Mã hóa an toàn từng phân đoạn đường dẫn tương đối (hỗ trợ dấu cách, tiếng Việt, dấu !)
+ */
+function encodeRelativePath(relPath) {
+  return String(relPath || '')
+    .split('/')
+    .map((seg) => (seg === '.' || seg === '..' ? seg : encodeURIComponent(seg)))
+    .join('/');
+}
+
+/**
  * Mở một bài trình chiếu PowerPoint trong khung Office Online
  */
 function openStoryViewer(item) {
+  const safeRelPath = encodeRelativePath(item.path);
   // Tạo địa chỉ công khai tuyệt đối từ đường dẫn tương đối rồi mã hóa URL
-  const fullFileUrl = new URL(item.path, window.location.href).href;
+  const fullFileUrl = new URL(safeRelPath, window.location.href).href;
   const officeEmbedUrl =
     'https://view.officeapps.live.com/op/embed.aspx?src=' +
     encodeURIComponent(fullFileUrl);
 
   viewerTitleEl.textContent = item.title;
-  downloadBtn.href = item.path;
+  downloadBtn.href = safeRelPath;
   downloadBtn.setAttribute('download', item.fileName);
+
+  // Hiện gợi ý nhẹ nếu file lớn hơn 10 MB (giới hạn của Office Online)
+  let sizeNotice = document.getElementById('storySizeNotice');
+  if (!sizeNotice) {
+    sizeNotice = document.createElement('div');
+    sizeNotice.id = 'storySizeNotice';
+    sizeNotice.className = 'alert alert-warning';
+    sizeNotice.style.margin = '0';
+    sizeNotice.style.borderRadius = '0';
+    storyViewerBox.insertBefore(sizeNotice, viewerFrameWrap);
+  }
+  if (item.size && item.size > 10 * 1024 * 1024) {
+    sizeNotice.innerHTML = `ℹ️ File này có dung lượng <strong>${formatFileSize(item.size)}</strong> (lớn hơn mức khuyến nghị 10 MB của Office Online). Nếu khung xem trực tuyến báo quá dung lượng hoặc tải chậm, hãy bấm nút <strong>⬇ Tải về</strong> ở góc trên để mở bằng PowerPoint.`;
+    sizeNotice.style.display = 'block';
+  } else {
+    sizeNotice.style.display = 'none';
+  }
 
   // Luôn gán đúng địa chỉ nhúng Office Online
   officeIframe.src = officeEmbedUrl;
@@ -112,7 +140,7 @@ async function initStoryPage() {
           </p>
           <div class="doc-actions">
             <button type="button" class="btn btn-primary btn-sm" data-open-index="${index}">▶ Mở trình xem</button>
-            <a href="${escapeHtml(item.path)}" download="${escapeHtml(item.fileName)}" class="btn btn-outline btn-sm" onclick="event.stopPropagation()">⬇ Tải về</a>
+            <a href="${escapeHtml(encodeRelativePath(item.path))}" download="${escapeHtml(item.fileName)}" class="btn btn-outline btn-sm" onclick="event.stopPropagation()">⬇ Tải về</a>
           </div>
         </article>
       `

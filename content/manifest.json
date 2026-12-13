@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T01:19:21.675Z",
+  "generatedAt": "2026-12-13T01:50:45.336Z",
   "sections": {
     "van-ban": [
       {
@@ -7,7 +7,7 @@
         "fileName": "luat-phong-chong-ma-tuy-2021.json",
         "title": "Luật Phòng, chống ma túy năm 2021",
         "type": "json",
-        "size": 605,
+        "size": 614,
         "path": "./content/van-ban/luat-phong-chong-ma-tuy-2021.json",
         "soHieu": "73/2021/QH14",
         "ngayBanHanh": "30/03/2021",
@@ -21,7 +21,7 @@
         "fileName": "nghi-dinh-105-2021-nd-cp.json",
         "title": "Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Phòng, chống ma túy",
         "type": "json",
-        "size": 688,
+        "size": 697,
         "path": "./content/van-ban/nghi-dinh-105-2021-nd-cp.json",
         "soHieu": "105/2021/NĐ-CP",
         "ngayBanHanh": "04/12/2021",
@@ -35,7 +35,7 @@
         "fileName": "quyet-dinh-140-2024-qd-ttg.json",
         "title": "Quyết định phê duyệt Chương trình phòng, chống ma túy trong thanh, thiếu niên đến năm 2030",
         "type": "json",
-        "size": 658,
+        "size": 667,
         "path": "./content/van-ban/quyet-dinh-140-2024-qd-ttg.json",
         "soHieu": "140/QĐ-TTg",
         "ngayBanHanh": "02/02/2024",
@@ -45,14 +45,95 @@
         "loaiVanBan": "Quyết định"
       }
     ],
-    "story": [],
+    "story": [
+      {
+        "id": "1. TRUYỆN SỐ 1_MÓN HÀNG BÍ ẨN – BẢN LĨNH NÓI KHÔNG",
+        "fileName": "1. TRUYỆN SỐ 1_MÓN HÀNG BÍ ẨN – BẢN LĨNH NÓI KHÔNG.pptx",
+        "title": "1. TRUYỆN SỐ 1 — MÓN HÀNG BÍ ẨN – BẢN LĨNH NÓI KHÔNG",
+        "type": "pptx",
+        "size": 52298746,
+        "path": "./content/story/1. TRUYỆN SỐ 1_MÓN HÀNG BÍ ẨN – BẢN LĨNH NÓI KHÔNG.pptx"
+      },
+      {
+        "id": "2. TRUYỆN SỐ 2_SAU HƯƠNG THƠM LÀ CẠM BẪY",
+        "fileName": "2. TRUYỆN SỐ 2_SAU HƯƠNG THƠM LÀ CẠM BẪY.pptx",
+        "title": "2. TRUYỆN SỐ 2 — SAU HƯƠNG THƠM LÀ CẠM BẪY",
+        "type": "pptx",
+        "size": 46133833,
+        "path": "./content/story/2. TRUYỆN SỐ 2_SAU HƯƠNG THƠM LÀ CẠM BẪY.pptx"
+      },
+      {
+        "id": "3. TRUYỆN SỐ 3_LỜI RỦ RÊ VÀ BẢN LĨNH NÓI KHÔNG",
+        "fileName": "3. TRUYỆN SỐ 3_LỜI RỦ RÊ VÀ BẢN LĨNH NÓI KHÔNG.pptx",
+        "title": "3. TRUYỆN SỐ 3 — LỜI RỦ RÊ VÀ BẢN LĨNH NÓI KHÔNG",
+        "type": "pptx",
+        "size": 58121133,
+        "path": "./content/story/3. TRUYỆN SỐ 3_LỜI RỦ RÊ VÀ BẢN LĨNH NÓI KHÔNG.pptx"
+      },
+      {
+        "id": "4. TRUYỆN SỐ 4_ĐỪNG IM LẶNG TRƯỚC NGUY CƠ",
+        "fileName": "4. TRUYỆN SỐ 4_ĐỪNG IM LẶNG TRƯỚC NGUY CƠ.pptx",
+        "title": "4. TRUYỆN SỐ 4 — ĐỪNG IM LẶNG TRƯỚC NGUY CƠ",
+        "type": "pptx",
+        "size": 51351695,
+        "path": "./content/story/4. TRUYỆN SỐ 4_ĐỪNG IM LẶNG TRƯỚC NGUY CƠ.pptx"
+      },
+      {
+        "id": "5. TRUYỆN SỐ 5_LỜI MỜI THẦN DƯỢC – CẠM BẪY KHÓ LƯỜNG!",
+        "fileName": "5. TRUYỆN SỐ 5_LỜI MỜI THẦN DƯỢC – CẠM BẪY KHÓ LƯỜNG!.pptx",
+        "title": "5. TRUYỆN SỐ 5 — LỜI MỜI THẦN DƯỢC – CẠM BẪY KHÓ LƯỜNG!",
+        "type": "pptx",
+        "size": 16006966,
+        "path": "./content/story/5. TRUYỆN SỐ 5_LỜI MỜI THẦN DƯỢC – CẠM BẪY KHÓ LƯỜNG!.pptx"
+      },
+      {
+        "id": "6. TRUYỆN SỐ 6_ĐỪNG ĐỂ MẠNG ẢO DẮT LỐI ĐỜI THẬT",
+        "fileName": "6. TRUYỆN SỐ 6_ĐỪNG ĐỂ MẠNG ẢO DẮT LỐI ĐỜI THẬT.pptx",
+        "title": "6. TRUYỆN SỐ 6 — ĐỪNG ĐỂ MẠNG ẢO DẮT LỐI ĐỜI THẬT",
+        "type": "pptx",
+        "size": 65434138,
+        "path": "./content/story/6. TRUYỆN SỐ 6_ĐỪNG ĐỂ MẠNG ẢO DẮT LỐI ĐỜI THẬT.pptx"
+      },
+      {
+        "id": "7. TRUYỆN SỐ 7_CHIẾC TÚI BÍ ẨN VÀ MÓN TIỀN DỄ KIẾM",
+        "fileName": "7. TRUYỆN SỐ 7_CHIẾC TÚI BÍ ẨN VÀ MÓN TIỀN DỄ KIẾM.pptx",
+        "title": "7. TRUYỆN SỐ 7 — CHIẾC TÚI BÍ ẨN VÀ MÓN TIỀN DỄ KIẾM",
+        "type": "pptx",
+        "size": 63556429,
+        "path": "./content/story/7. TRUYỆN SỐ 7_CHIẾC TÚI BÍ ẨN VÀ MÓN TIỀN DỄ KIẾM.pptx"
+      },
+      {
+        "id": "8. TRUYỆN SỐ 8_CÚ LỪA MANG TÊN VÔ HẠI",
+        "fileName": "8. TRUYỆN SỐ 8_CÚ LỪA MANG TÊN VÔ HẠI.pptx",
+        "title": "8. TRUYỆN SỐ 8 — CÚ LỪA MANG TÊN VÔ HẠI",
+        "type": "pptx",
+        "size": 21894894,
+        "path": "./content/story/8. TRUYỆN SỐ 8_CÚ LỪA MANG TÊN VÔ HẠI.pptx"
+      },
+      {
+        "id": "9. TRUYỆN SỐ 9_MÓN HỜI HAY CÁI BẪY",
+        "fileName": "9. TRUYỆN SỐ 9_MÓN HỜI HAY CÁI BẪY.pptx",
+        "title": "9. TRUYỆN SỐ 9 — MÓN HỜI HAY CÁI BẪY",
+        "type": "pptx",
+        "size": 30439507,
+        "path": "./content/story/9. TRUYỆN SỐ 9_MÓN HỜI HAY CÁI BẪY.pptx"
+      },
+      {
+        "id": "10. TRUYỆN SỐ 10_CHUYỆN KHÔNG CỦA RIÊNG AI!",
+        "fileName": "10. TRUYỆN SỐ 10_CHUYỆN KHÔNG CỦA RIÊNG AI!.pptx",
+        "title": "10. TRUYỆN SỐ 10 — CHUYỆN KHÔNG CỦA RIÊNG AI!",
+        "type": "pptx",
+        "size": 64961879,
+        "path": "./content/story/10. TRUYỆN SỐ 10_CHUYỆN KHÔNG CỦA RIÊNG AI!.pptx"
+      }
+    ],
     "video": [
       {
         "id": "nhan-dien-ma-tuy-tra-hinh-hoc-duong",
         "fileName": "nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
         "title": "Cảnh giác ma túy núp bóng thực phẩm và thuốc lá điện tử trong học đường",
         "type": "json",
-        "size": 2985,
+        "size": 3026,
         "path": "./content/video/nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
         "jsonPath": "./content/video/nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
         "mediaPath": "",
@@ -71,7 +152,7 @@
         "fileName": "bo-de-01-co-ban.json",
         "title": "Bộ đề 1: Kiến thức cơ bản về phòng, chống ma túy",
         "type": "json",
-        "size": 3701,
+        "size": 3763,
         "path": "./content/trac-nghiem/bo-de-01-co-ban.json",
         "capDo": "Cơ bản",
         "moTa": "Giúp học sinh nắm vững các khái niệm nền tảng về chất ma túy, tác hại ban đầu và cách nói không an toàn.",
@@ -82,7 +163,7 @@
         "fileName": "bo-de-02-trung-binh.json",
         "title": "Bộ đề 2: Nhận diện ma túy mới và kỹ năng phòng tránh",
         "type": "json",
-        "size": 4475,
+        "size": 4537,
         "path": "./content/trac-nghiem/bo-de-02-trung-binh.json",
         "capDo": "Trung bình",
         "moTa": "Rèn luyện khả năng nhận diện các chiêu trò ngụy trang ma túy mới và xử lý tình huống thực tế trong đời sống học đường.",
@@ -93,7 +174,7 @@
         "fileName": "bo-de-03-nang-cao.json",
         "title": "Bộ đề 3: Pháp luật và trách nhiệm cộng đồng phòng, chống ma túy",
         "type": "json",
-        "size": 5409,
+        "size": 5471,
         "path": "./content/trac-nghiem/bo-de-03-nang-cao.json",
         "capDo": "Nâng cao",
         "moTa": "Kiểm tra hiểu biết sâu hơn về quy định của Luật Phòng, chống ma túy năm 2021, trách nhiệm gia đình, nhà trường và quyền, nghĩa vụ của công dân.",
@@ -103,7 +184,7 @@
   },
   "counts": {
     "van-ban": 3,
-    "story": 0,
+    "story": 10,
     "video": 1,
     "trac-nghiem": 3
   }
