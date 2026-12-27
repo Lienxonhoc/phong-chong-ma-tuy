@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:13:06.570Z",
+  "generatedAt": "2026-12-27T11:14:23.601Z",
   "sections": {
     "van-ban": [
       {
@@ -203,23 +203,6 @@
         "moTa": "",
         "soCauHoi": 0,
         "nguongXem": null
-      },
-      {
-        "id": "nhan-dien-ma-tuy-tra-hinh-hoc-duong",
-        "fileName": "nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
-        "title": "Cảnh giác ma túy núp bóng thực phẩm và thuốc lá điện tử trong học đường",
-        "type": "json",
-        "size": 3026,
-        "path": "./content/video/nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
-        "jsonPath": "./content/video/nhan-dien-ma-tuy-tra-hinh-hoc-duong.json",
-        "mediaPath": "",
-        "nguon": "youtube",
-        "youtubeId": "A_frdvO7f44",
-        "duongDan": "",
-        "thumbnail": "https://img.youtube.com/vi/A_frdvO7f44/hqdefault.jpg",
-        "moTa": "Video tuyên truyền giúp học sinh và phụ huynh nhận diện các dạng ma túy mới trá hình dưới vỏ bọc bánh kẹo, nước uống, thuốc lá điện tử và kỹ năng tự bảo vệ mình.",
-        "soCauHoi": 3,
-        "nguongXem": null
       }
     ],
     "trac-nghiem": [
@@ -261,7 +244,7 @@
   "counts": {
     "van-ban": 3,
     "story": 10,
-    "video": 6,
+    "video": 5,
     "trac-nghiem": 3
   }
 }

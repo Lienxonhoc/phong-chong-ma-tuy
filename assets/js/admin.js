@@ -39,7 +39,9 @@ const GROUP_META = [
     folder: 'content/van-ban/',
     pageUrl: './van-ban.html',
     getItemLink: (item) => {
-      if (item.type === 'pdf') return { href: encodeRelPath(item.path), label: 'Mở PDF', external: true };
+      if (item.type === 'pdf' || item.type === 'docx' || item.type === 'doc') {
+        return { href: `./van-ban.html?doc=${encodeURIComponent(item.fileName)}`, label: 'Xem trực tuyến', external: false };
+      }
       if (item.linkNguon) return { href: item.linkNguon, label: 'Mở nguồn', external: true };
       return { href: './van-ban.html', label: 'Xem trên trang', external: false };
     },

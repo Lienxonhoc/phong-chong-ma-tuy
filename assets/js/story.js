@@ -14,7 +14,6 @@ const viewerTitleEl = document.getElementById('viewerTitle');
 const viewerFrameWrap = document.getElementById('viewerFrameWrap');
 const officeIframe = document.getElementById('officeIframe');
 const fullscreenBtn = document.getElementById('fullscreenBtn');
-const downloadBtn = document.getElementById('downloadBtn');
 const closeViewerBtn = document.getElementById('closeViewerBtn');
 const storyStatusEl = document.getElementById('storyStatus');
 const storyListEl = document.getElementById('storyList');
@@ -55,8 +54,6 @@ function openStoryViewer(item) {
     encodeURIComponent(fullFileUrl);
 
   viewerTitleEl.textContent = item.title;
-  downloadBtn.href = safeRelPath;
-  downloadBtn.setAttribute('download', item.fileName);
 
   // Hiện gợi ý nhẹ nếu file lớn hơn 10 MB (giới hạn của Office Online)
   let sizeNotice = document.getElementById('storySizeNotice');
@@ -69,7 +66,7 @@ function openStoryViewer(item) {
     storyViewerBox.insertBefore(sizeNotice, viewerFrameWrap);
   }
   if (item.size && item.size > 10 * 1024 * 1024) {
-    sizeNotice.innerHTML = `ℹ️ File này có dung lượng <strong>${formatFileSize(item.size)}</strong> (lớn hơn mức khuyến nghị 10 MB của Office Online). Nếu khung xem trực tuyến báo quá dung lượng hoặc tải chậm, hãy bấm nút <strong>⬇ Tải về</strong> ở góc trên để mở bằng PowerPoint.`;
+    sizeNotice.innerHTML = `ℹ️ Bài trình chiếu này có dung lượng <strong>${formatFileSize(item.size)}</strong> (lớn hơn mức khuyến nghị 10 MB của Office Online), có thể mất thêm vài giây để hiển thị trực tuyến.`;
     sizeNotice.style.display = 'block';
   } else {
     sizeNotice.style.display = 'none';
@@ -136,11 +133,10 @@ async function initStoryPage() {
           <h2 class="doc-title">${escapeHtml(item.title)}</h2>
           <p class="doc-summary" style="font-size: 0.9rem;">
             Tệp tin: <code>${escapeHtml(item.fileName)}</code><br>
-            Bấm để mở trình chiếu trực tiếp bằng Office Online hoặc tải về máy.
+            Bấm để mở trình chiếu trực tuyến bằng Office Online ngay trên trang.
           </p>
           <div class="doc-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-open-index="${index}">▶ Mở trình xem</button>
-            <a href="${escapeHtml(encodeRelativePath(item.path))}" download="${escapeHtml(item.fileName)}" class="btn btn-outline btn-sm" onclick="event.stopPropagation()">⬇ Tải về</a>
+            <button type="button" class="btn btn-primary btn-sm" data-open-index="${index}">▶ Xem trực tuyến</button>
           </div>
         </article>
       `

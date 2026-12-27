@@ -68,17 +68,17 @@
       <!-- Khung thông báo thao tác xóa / liên kết xóa vĩnh viễn trên GitHub -->
       <div id="docActionNotice" class="alert alert-warning" style="display: none;"></div>
 
-      <!-- Khung xem nhanh PDF trực tiếp trong trang (hiện khi bấm xem PDF) -->
-      <div id="pdfPreviewWrap" class="story-viewer-box" style="display: none;">
+      <!-- Khung xem trực tuyến tài liệu (chỉ xem online, không tải xuống) -->
+      <div id="pdfPreviewWrap" class="story-viewer-box" style="display: none;" oncontextmenu="return false;">
         <div class="story-viewer-bar">
-          <span id="pdfPreviewTitle" class="story-viewer-title">Xem tài liệu PDF</span>
+          <span id="pdfPreviewTitle" class="story-viewer-title">Xem tài liệu trực tuyến</span>
           <div class="story-viewer-actions">
-            <a id="pdfOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">↗ Mở tab mới</a>
+            <button id="pdfFullscreenBtn" type="button" class="btn btn-sm btn-primary">⛶ Toàn màn hình</button>
             <button id="pdfCloseBtn" type="button" class="btn btn-sm btn-outline-white">✕ Đóng</button>
           </div>
         </div>
-        <div class="story-iframe-wrap" style="min-height: 540px;">
-          <iframe id="pdfPreviewFrame" title="Trình xem PDF"></iframe>
+        <div class="story-iframe-wrap" style="min-height: 580px;">
+          <iframe id="pdfPreviewFrame" title="Trình xem tài liệu trực tuyến" allowfullscreen></iframe>
         </div>
       </div>
 

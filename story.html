@@ -42,16 +42,15 @@
     <section class="container" style="padding-bottom: 36px;">
       <!-- Cảnh báo khi đang chạy ở localhost -->
       <div id="localhostWarning" class="alert alert-warning" style="display: none;">
-        ⚠️ <strong>Lưu ý khi chạy thử trên máy:</strong> Trình xem Office chỉ hoạt động khi trang đã đưa lên GitHub Pages. Khi chạy ở localhost, bạn vẫn có thể bấm nút <strong>Tải về</strong> để mở bài trình chiếu bằng PowerPoint trên máy tính.
+        ⚠️ <strong>Lưu ý khi chạy thử trên máy:</strong> Trình xem Office chỉ hoạt động khi trang đã đưa lên GitHub Pages.
       </div>
 
-      <!-- Khung trình xem PowerPoint (Office Online) -->
-      <div id="storyViewerBox" class="story-viewer-box" style="display: none;">
+      <!-- Khung trình xem PowerPoint (Office Online — chỉ xem trực tuyến) -->
+      <div id="storyViewerBox" class="story-viewer-box" style="display: none;" oncontextmenu="return false;">
         <div class="story-viewer-bar">
           <span id="viewerTitle" class="story-viewer-title">Đang xem bài trình chiếu</span>
           <div class="story-viewer-actions">
             <button id="fullscreenBtn" type="button" class="btn btn-sm btn-primary">⛶ Toàn màn hình</button>
-            <a id="downloadBtn" href="#" download class="btn btn-sm btn-accent">⬇ Tải về</a>
             <button id="closeViewerBtn" type="button" class="btn btn-sm btn-outline-white">✕ Đóng</button>
           </div>
         </div>

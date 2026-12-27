@@ -296,6 +296,10 @@ function setupMp4Player(videoSrc) {
   videoEl.controls = true;
   videoEl.playsInline = true;
   videoEl.preload = 'metadata';
+  // Tắt nút tải xuống trên thanh điều khiển trình phát và chặn chuột phải "Lưu video"
+  videoEl.setAttribute('controlsList', 'nodownload');
+  videoEl.disablePictureInPicture = true;
+  videoEl.addEventListener('contextmenu', (e) => e.preventDefault());
   videoEl.src = encodeRelMediaPath(videoSrc);
   playerFrame.appendChild(videoEl);
 

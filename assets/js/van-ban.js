@@ -28,7 +28,7 @@ const docStatusEl = document.getElementById('docStatus');
 const pdfPreviewWrap = document.getElementById('pdfPreviewWrap');
 const pdfPreviewTitle = document.getElementById('pdfPreviewTitle');
 const pdfPreviewFrame = document.getElementById('pdfPreviewFrame');
-const pdfOpenTab = document.getElementById('pdfOpenTab');
+const pdfFullscreenBtn = document.getElementById('pdfFullscreenBtn');
 const pdfCloseBtn = document.getElementById('pdfCloseBtn');
 
 function encodeRelativePath(relPath) {
@@ -96,13 +96,23 @@ function populateTypeFilter(docs) {
 }
 
 /**
- * Mở xem nhanh file PDF ngay trong trang
+ * Mở xem trực tuyến file PDF (ẩn thanh công cụ tải xuống mặc định của trình duyệt)
+ * hoặc file Word (.docx/.doc) qua Office Online ngay trong trang
  */
-function openPdfInline(title, filePath) {
-  const safePath = encodeRelativePath(filePath);
-  pdfPreviewTitle.textContent = title;
-  pdfPreviewFrame.src = safePath;
-  pdfOpenTab.href = safePath;
+function openDocInline(doc) {
+  const safePath = encodeRelativePath(doc.path);
+  pdfPreviewTitle.textContent = doc.title;
+
+  if (doc.type === 'docx' || doc.type === 'doc') {
+    const fullUrl = new URL(safePath, window.location.href).href;
+    pdfPreviewFrame.src =
+      'https://view.officeapps.live.com/op/embed.aspx?src=' +
+      encodeURIComponent(fullUrl);
+  } else {
+    // Thêm #toolbar=0&navpanes=0 để ẩn nút tải về / in của trình xem PDF mặc định
+    pdfPreviewFrame.src = `${safePath}#toolbar=0&navpanes=0`;
+  }
+
   pdfPreviewWrap.style.display = 'block';
   pdfPreviewWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -250,13 +260,11 @@ function renderDocs() {
       let actionHtml = '';
       if (doc.type === 'pdf') {
         actionHtml = `
-          <a href="${escapeHtml(safePath)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">📄 Mở xem PDF</a>
-          <button type="button" class="btn btn-outline btn-sm" data-pdf-idx="${idx}">👁️ Xem nhanh</button>
-          <a href="${escapeHtml(safePath)}" download="${escapeHtml(doc.fileName)}" class="btn btn-outline btn-sm">⬇ Tải về</a>
+          <button type="button" class="btn btn-primary btn-sm" data-view-idx="${idx}">📄 Xem trực tuyến</button>
         `;
       } else if (doc.type === 'docx' || doc.type === 'doc') {
         actionHtml = `
-          <a href="${escapeHtml(safePath)}" download="${escapeHtml(doc.fileName)}" class="btn btn-primary btn-sm">⬇ Tải tài liệu Word</a>
+          <button type="button" class="btn btn-primary btn-sm" data-view-idx="${idx}">📄 Xem trực tuyến</button>
         `;
       } else if (doc.linkNguon) {
         actionHtml = `
@@ -264,7 +272,7 @@ function renderDocs() {
         `;
       } else {
         actionHtml = `
-          <a href="${escapeHtml(safePath)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📄 Xem dữ liệu</a>
+          <button type="button" class="btn btn-outline btn-sm" data-view-idx="${idx}">📄 Xem trực tuyến</button>
         `;
       }
 
@@ -296,11 +304,11 @@ function renderDocs() {
     })
     .join('');
 
-  // Gắn sự kiện xem nhanh PDF
-  docListEl.querySelectorAll('[data-pdf-idx]').forEach((btn) => {
+  // Gắn sự kiện xem trực tuyến tài liệu (chỉ xem online, không tải xuống)
+  docListEl.querySelectorAll('[data-view-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const doc = filtered[Number(btn.getAttribute('data-pdf-idx'))];
-      if (doc) openPdfInline(doc.title, doc.path);
+      const doc = filtered[Number(btn.getAttribute('data-view-idx'))];
+      if (doc) openDocInline(doc);
     });
   });
 
@@ -336,9 +344,27 @@ async function initVanBanPage() {
     allDocs = (manifest.sections && manifest.sections['van-ban']) || [];
     populateTypeFilter(allDocs);
     renderDocs();
+
+    // Hỗ trợ mở thẳng trình xem trực tuyến qua ?doc=<fileName>
+    const params = new URLSearchParams(window.location.search);
+    const reqDoc = params.get('doc');
+    if (reqDoc) {
+      const found = allDocs.find((d) => d.fileName === reqDoc || d.id === reqDoc);
+      if (found) openDocInline(found);
+    }
   } catch (err) {
     docListEl.innerHTML = `<div class="alert alert-danger" style="grid-column: 1 / -1;">${escapeHtml(err.message)}</div>`;
   }
+}
+
+if (pdfFullscreenBtn) {
+  pdfFullscreenBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      pdfPreviewWrap.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.();
+    }
+  });
 }
 
 docSearchEl.addEventListener('input', renderDocs);
